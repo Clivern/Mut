@@ -30,33 +30,6 @@ msgstr "Impossible de supprimer l'utilisateur."
 msgid "failed_get_api_key"
 msgstr "Impossible de récupérer la clé API."
 
-msgid "failed_save_cluster_state"
-msgstr "Impossible d'enregistrer l'état du cluster."
-
-msgid "failed_get_cluster_state"
-msgstr "Impossible de récupérer l'état du cluster."
-
-msgid "chat_not_configured"
-msgstr "L'assistant n'est pas encore configuré. Demandez à un administrateur de définir sa clé IA."
-
-msgid "chat_busy"
-msgstr "L'assistant répond encore à cette conversation."
-
-msgid "chat_not_found"
-msgstr "Conversation introuvable."
-
-msgid "failed_chat_request"
-msgstr "La demande à l'assistant a échoué. Réessayez."
-
-msgid "cluster_state_not_found"
-msgstr "Aucun état n'a encore été collecté pour ce cluster."
-
-msgid "failed_cluster_request"
-msgstr "La demande de cluster a échoué. Réessayez."
-
-msgid "cluster_not_found"
-msgstr "Cluster introuvable."
-
 msgid "failed_get_me"
 msgstr "Impossible de récupérer le principal authentifié."
 

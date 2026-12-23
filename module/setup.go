@@ -86,7 +86,7 @@ func (s *Setup) Install(req *SetupRequest) error {
 		{"platform_name", viper.GetString("app.name")},
 		{"platform_url", viper.GetString("app.url")},
 		{"platform_email", req.PlatformEmail},
-		{"platform_description", "AI Powered Kubernetes operator for anomaly detection and resource optimization."},
+		{"platform_description", "Mut."},
 		{"maintenance_mode", "0"},
 	}
 

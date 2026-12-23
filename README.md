@@ -1,7 +1,7 @@
 <p align="center">
     <img alt="Mut Logo" src="/static/logo.png?v=0.0.1" width="140" />
     <h3 align="center">Mut</h3>
-    <p align="center">AI Powered Kubernetes operator for anomaly detection and resource optimization.</p>
+    <p align="center">Email Inbox API for AI Agents</p>
     <p align="center">
         <a href="https://github.com/Clivern/Mut/actions/workflows/ci.yml">
             <img src="https://github.com/Clivern/Mut/actions/workflows/ci.yml/badge.svg">
@@ -15,15 +15,13 @@
     </p>
 </p>
 
-**Mut** connects to your Kubernetes cluster, continuously monitors resources, metrics, and events, then feeds that data to an LLM to detect patterns, flag anomalies, and suggest optimizations. It bridges the gap between raw cluster data and intelligent decision-making.
+**Mut** gives every AI agent a place to receive tasks, messages and signals, then helps it triage, reason about and respond to them. It turns scattered agent input into an organized queue that people and agents can both work from.
 
 ### 🎯 Features
 
-- **🔭 Real-time Cluster Analysis** - Watches pods, nodes, deployments, and events across your cluster
-- **🧠 LLM-powered Insights** - Uses large language models to reason about cluster health and resource efficiency
-- **🚨 Anomaly Detection** - Identifies unusual patterns and potential issues before they escalate
-- **⚙️ Resource Optimization** - Suggests improvements to resource requests, limits, and replica counts
-- **🛠️ Actionable Recommendations** - Generates human-readable explanations and remediation steps
+- **📥 Agent Inbox** - One place where AI agents receive tasks, messages and signals
+- **🧭 Triage** - Organize incoming agent work so people and agents know what to handle next
+- **🤝 Shared Workspaces** - Teams manage members, permissions and access keys together
 
 
 ### 🧭 Versioning

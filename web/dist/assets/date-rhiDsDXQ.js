@@ -1,0 +1,1 @@
+function e(e,t=`en`){if(!e)return`—`;try{let n=new Date(e);return Number.isNaN(n.getTime())?`—`:n.toLocaleDateString(t||`en`,{month:`short`,day:`numeric`,year:`numeric`})}catch{return`—`}}export{e as t};

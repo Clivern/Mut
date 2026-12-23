@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-theme-bg">
+  <div class="app-shell min-h-screen bg-theme-bg">
     <AppNav />
 
     <main class="w-full py-8 px-4 sm:px-6 lg:px-8">

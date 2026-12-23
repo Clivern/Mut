@@ -9,7 +9,6 @@ import (
 	"errors"
 
 	"github.com/clivern/mut/db"
-	"github.com/clivern/mut/module"
 	"github.com/clivern/mut/pkg/broker"
 
 	"github.com/rs/zerolog/log"
@@ -31,22 +30,18 @@ var Registrations []Registration
 
 // Dependencies are the services required by worker handlers.
 type Dependencies struct {
-	Tasks   db.AsyncTaskRepository
-	Cluster *module.Cluster
+	Tasks db.AsyncTaskRepository
 }
 
 type handlers struct {
-	tasks   db.AsyncTaskRepository
-	cluster *module.Cluster
+	tasks db.AsyncTaskRepository
 }
 
 // Register attaches all worker handlers.
 func Register(deps Dependencies) {
-	h := &handlers{tasks: deps.Tasks, cluster: deps.Cluster}
+	h := &handlers{tasks: deps.Tasks}
 
 	On(db.AsyncTaskTypeNoop, h.HandleNoop)
-	On(db.AsyncTaskTypeCompactStates, h.HandleCompactStates)
-	On(db.AsyncTaskTypeAnalyzeStates, h.HandleAnalyzeStates)
 }
 
 // On registers a queue worker handler for subject.

@@ -15,9 +15,7 @@ const (
 	AsyncTaskStatusCompleted = "completed"
 	AsyncTaskStatusFailed    = "failed"
 
-	AsyncTaskTypeNoop          = "mut.noop"
-	AsyncTaskTypeCompactStates = "mut.compact_states"
-	AsyncTaskTypeAnalyzeStates = "mut.analyze_states"
+	AsyncTaskTypeNoop = "mut.noop"
 )
 
 // AsyncTask is a single row in the async_tasks table.

@@ -9,7 +9,8 @@
     "save": "Enregistrer",
     "created": "Créé",
     "deleted": "Supprimé",
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "app_name": "Mut"
   },
   "login": {
     "title": "Bon retour",
@@ -38,7 +39,6 @@
     "logout": "Déconnexion",
     "menu": "Menu",
     "members": "Membres",
-    "clusters": "Clusters",
     "platform": "Plateforme",
     "profile": "Profil",
     "settings": "Paramètres",
@@ -50,7 +50,14 @@
     "theme_slate": "Ardoise",
     "user_menu": "Menu utilisateur",
     "users": "Utilisateurs",
-    "select_workspace": "Changer d'espace"
+    "select_workspace": "Changer d'espace",
+    "overview": "Aperçu",
+    "workspace": "Espace de travail",
+    "administration": "Administration",
+    "help_center": "Centre d'aide",
+    "report_issue": "Signaler un problème",
+    "collapse_menu": "Réduire le menu",
+    "expand_menu": "Développer le menu"
   },
   "not_found": {
     "description": "La page demandée n'existe pas ou a été déplacée.",
@@ -102,9 +109,11 @@
     "update_failed": "Échec de la mise à jour"
   },
   "dashboard": {
-    "subtitle": "Votre plateforme en un coup d’œil.",
     "title": "Tableau de bord",
-    "welcome_back": "Bon retour,"
+    "subtitle": "Les messages envoyés à vos agents IA et le travail qu’ils renvoient apparaissent ici.",
+    "welcome_back": "Bon retour,",
+    "empty_title": "Aucun message d’agent pour le moment",
+    "empty_desc": "Les messages reçus par vos agents s’afficheront ici pour être examinés."
   },
   "server_error_page": {
     "description": "Une erreur s'est produite. Veuillez réessayer plus tard.",
@@ -279,51 +288,6 @@
     "failed_remove_member": "Échec de la suppression du membre.",
     "failed_cancel_invite": "Échec de l'annulation de l'invitation."
   },
-  "clusters_page": {
-    "title": "Clusters",
-    "subtitle": "Ajoutez des clusters et suivez ceux de cet espace de travail.",
-    "list_title": "Clusters",
-    "list_desc": "Clusters enregistrés dans cet espace de travail.",
-    "new_cluster": "Nouveau cluster",
-    "new_cluster_desc": "Enregistrez un cluster dans cet espace.",
-    "edit_cluster": "Modifier le cluster",
-    "edit": "Modifier",
-    "name": "Nom",
-    "name_placeholder": "prod-us-east",
-    "description": "Description",
-    "description_placeholder": "Charges de production dans us-east-1",
-    "dashboard": "Tableau de bord",
-    "no_clusters": "Aucun cluster pour le moment.",
-    "created": "Créé",
-    "actions": "Actions",
-    "remove": "Retirer",
-    "removing": "Suppression…",
-    "remove_title": "Retirer le cluster",
-    "remove_confirm": "Retirer le cluster {name} ?",
-    "not_found": "Cluster introuvable.",
-    "failed_load_clusters": "Impossible de charger les clusters.",
-    "failed_save_cluster": "Impossible d'enregistrer le cluster.",
-    "failed_remove_cluster": "Impossible de retirer le cluster.",
-    "cluster_created": "Cluster créé.",
-    "cluster_saved": "Cluster mis à jour.",
-    "cluster_removed": "Cluster retiré.",
-    "setup_button": "Installer",
-    "setup_title": "Installer l'agent",
-    "setup_desc": "Installez l'agent Mut dans {name} pour qu'il envoie l'état du cluster.",
-    "setup_step_key": "1. Créez une clé d'accès",
-    "setup_key_hint": "Créez une clé d'accès avec la permission clusters:write pour ce cluster. L'agent l'utilise pour envoyer son état.",
-    "setup_step_run": "2. Exécutez cette commande sur le cluster",
-    "setup_wait": "Remplacez <ACCESS_KEY> par votre clé. L'agent s'installe dans le namespace mut-system et envoie son état sous une minute. Cette ligne affichera alors Tableau de bord.",
-    "copy": "Copier",
-    "copied": "Copié",
-    "remove_tip_record": "Retirer le cluster le supprime de Mut, ainsi que tous les états qu'il a enregistrés.",
-    "remove_tip_agent": "Retirer le cluster n'arrête pas l'agent. Il continue de tourner dans le cluster jusqu'à sa désinstallation.",
-    "remove_step_uninstall": "Désinstallez l'agent du cluster (à exécuter avec le contexte kubeconfig du cluster) :",
-    "setup_create_key": "Créer une clé d'accès",
-    "setup_creating_key": "Création de la clé…",
-    "setup_key_created": "Clé d'accès créée. Elle est intégrée à la commande ci-dessous.",
-    "failed_create_key": "Impossible de créer la clé d'accès."
-  },
   "workspace_settings_page": {
     "title": "Paramètres",
     "subtitle": "Gérez les détails et les clés d'accès de l'espace de travail.",
@@ -348,8 +312,6 @@
     "key_permissions": "Permissions",
     "permission_workspace_read": "Lire l'espace de travail",
     "permission_members_read": "Lire les membres",
-    "permission_clusters_read": "Lire l'état des clusters",
-    "permission_clusters_write": "Écrire l'état des clusters",
     "permission_required": "Sélectionnez au moins une permission.",
     "create_key": "Créer la clé",
     "creating": "Création…",

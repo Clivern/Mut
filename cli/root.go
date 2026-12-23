@@ -15,7 +15,7 @@ var config string
 
 var rootCmd = &cobra.Command{
 	Use: "mut",
-	Short: `🐗 AI Powered Kubernetes operator for anomaly detection and resource optimization.
+	Short: `🐗 Mut.
 If you have any suggestions, bug reports, or annoyances please report
 them to our issue tracker at <https://github.com/clivern/mut/issues>`,
 }

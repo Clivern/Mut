@@ -104,9 +104,9 @@ func (p *Perm) CanAsUser(permission string) (bool, error) {
 	}
 
 	switch permission {
-	case AccessKeyPermissionWorkspaceRead, AccessKeyPermissionMembersRead, AccessKeyPermissionClustersRead:
+	case AccessKeyPermissionWorkspaceRead, AccessKeyPermissionMembersRead:
 		return true, nil
-	case PermissionMembersManage, PermissionAccessKeysManage, PermissionClustersManage:
+	case PermissionMembersManage, PermissionAccessKeysManage:
 		return membership.Role == db.WorkspaceRoleOwner || membership.Role == db.WorkspaceRoleAdmin, nil
 	default:
 		return false, nil

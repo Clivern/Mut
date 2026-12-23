@@ -1,7 +1,7 @@
 {
   "name": "mut-dashboard",
   "version": "0.1.0",
-  "description": "AI Powered Kubernetes operator for anomaly detection and resource optimization.",
+  "description": "Email Inbox API for AI Agents",
   "type": "module",
   "scripts": {
     "dev": "vite",

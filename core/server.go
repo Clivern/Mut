@@ -92,28 +92,6 @@ func SetupServer(Static embed.FS, a *api.API) http.Handler {
 		r.Delete("/api/v1/users/{userId}", a.DeleteUserAction) // delete user
 	})
 
-	r.With(middleware.Protect(middleware.Config{
-		Roles:     []string{db.UserRoleAdmin, db.UserRoleRegular, db.UserRoleReadOnly},
-		Workspace: true,
-		Perm:      module.AccessKeyPermissionClustersRead,
-	})).Get("/api/v1/workspaces/{workspaceId}/clusters/{clusterId}/state", a.GetClusterStateAction) // cluster state snapshot, by member or access key
-
-	r.With(middleware.Protect(middleware.Config{
-		Perm: module.AccessKeyPermissionClustersWrite,
-	})).Put("/api/v1/workspaces/{workspaceId}/clusters/{clusterId}/state", a.SaveClusterStateAction) // push cluster state, by access key from an in-cluster agent
-
-	r.Group(func(r chi.Router) { // assistant chats are private to the user who holds them
-		r.Use(middleware.Protect(middleware.Config{
-			Roles:     []string{db.UserRoleAdmin, db.UserRoleRegular},
-			Workspace: true,
-		}))
-		r.Get("/api/v1/workspaces/{workspaceId}/chats", a.ListChatsAction)                          // list the user's chats
-		r.Post("/api/v1/workspaces/{workspaceId}/chats", a.CreateChatAction)                        // start a chat
-		r.Get("/api/v1/workspaces/{workspaceId}/chats/{chatId}", a.GetChatAction)                   // get a chat with its messages
-		r.Delete("/api/v1/workspaces/{workspaceId}/chats/{chatId}", a.DeleteChatAction)             // delete a chat
-		r.Post("/api/v1/workspaces/{workspaceId}/chats/{chatId}/messages", a.SendChatMessageAction) // ask in a chat
-	})
-
 	r.Group(func(r chi.Router) { // workspaces — any signed-in user, limited to workspaces they belong to
 		r.Use(middleware.Protect(middleware.Config{Roles: []string{db.UserRoleAdmin, db.UserRoleRegular, db.UserRoleReadOnly}}))
 		r.Post("/api/v1/workspaces", a.CreateWorkspaceAction)                 // create workspace
@@ -144,11 +122,6 @@ func SetupServer(Static embed.FS, a *api.API) http.Handler {
 	r.With(managePerm(module.PermissionAccessKeysManage)).Get("/api/v1/workspaces/{workspaceId}/accessKeys", a.ListWorkspaceAccessKeysAction)             // list access keys
 	r.With(managePerm(module.PermissionAccessKeysManage)).Get("/api/v1/workspaces/{workspaceId}/accessKeys/{keyId}", a.GetWorkspaceAccessKeyAction)       // get access key
 	r.With(managePerm(module.PermissionAccessKeysManage)).Delete("/api/v1/workspaces/{workspaceId}/accessKeys/{keyId}", a.DeleteWorkspaceAccessKeyAction) // revoke access key
-	r.With(managePerm(module.PermissionClustersManage)).Post("/api/v1/workspaces/{workspaceId}/clusters", a.CreateClusterAction)                          // register a cluster
-	r.With(managePerm(module.PermissionClustersManage)).Get("/api/v1/workspaces/{workspaceId}/clusters", a.ListClustersAction)                            // list registered clusters
-	r.With(managePerm(module.PermissionClustersManage)).Get("/api/v1/workspaces/{workspaceId}/clusters/{clusterId}", a.GetClusterDetailAction)            // get a registered cluster
-	r.With(managePerm(module.PermissionClustersManage)).Put("/api/v1/workspaces/{workspaceId}/clusters/{clusterId}", a.UpdateClusterAction)               // update a registered cluster
-	r.With(managePerm(module.PermissionClustersManage)).Delete("/api/v1/workspaces/{workspaceId}/clusters/{clusterId}", a.DeleteClusterAction)            // remove a registered cluster
 
 	r.With(middleware.BasicAuth(
 		viper.GetString("app.metrics.username"),

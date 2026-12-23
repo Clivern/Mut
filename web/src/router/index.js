@@ -44,18 +44,6 @@ const routes = [
     meta: { requiresAuth: true, requiresWorkspace: true, requiresWorkspaceAdmin: true, title: 'Members', description: 'Workspace members' }
   },
   {
-    path: '/clusters',
-    name: 'Clusters',
-    component: () => import('@/views/Clusters.vue'),
-    meta: { requiresAuth: true, requiresWorkspace: true, requiresWorkspaceAdmin: true, title: 'Clusters', description: 'Workspace clusters' }
-  },
-  {
-    path: '/clusters/:clusterId',
-    name: 'ClusterDetail',
-    component: () => import('@/views/ClusterDetail.vue'),
-    meta: { requiresAuth: true, requiresWorkspace: true, title: 'Cluster', description: 'Cluster dashboard' }
-  },
-  {
     path: '/settings',
     name: 'WorkspaceSettings',
     component: () => import('@/views/WorkspaceSettings.vue'),
@@ -138,6 +126,10 @@ router.beforeEach((to) => {
   if (to.meta.requiresWorkspaceAdmin && !canManageWorkspace(currentUser, loadWorkspaceFromStorage())) {
     return '/404'
   }
+})
+
+router.afterEach((to) => {
+  document.title = to.meta.title ? `${to.meta.title} - Mut` : "Mut - Email Inbox API for AI Agents"
 })
 
 export default router

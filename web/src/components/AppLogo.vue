@@ -15,7 +15,6 @@
 </template>
 
 <script setup>
-// Odd pod mark: a grid of pods, the amber one knocked out of line is the anomaly Mut caught
 defineProps({
   alt: {
     type: String,

@@ -9,7 +9,6 @@ import (
 	"github.com/clivern/mut/module"
 	"github.com/clivern/mut/pkg/github"
 	"github.com/clivern/mut/pkg/google"
-	"github.com/clivern/mut/pkg/llm"
 	"github.com/clivern/mut/pkg/resend"
 	"github.com/clivern/mut/pkg/util"
 
@@ -35,10 +34,6 @@ type API struct {
 	AccessKey *module.AccessKey
 	// Invite manages workspace invites sent to email addresses
 	Invite *module.Invite
-	// Cluster serves read-only Kubernetes state for the connected cluster
-	Cluster *module.Cluster
-	// Chat serves the workspace assistant that answers questions about clusters
-	Chat   *module.Chat
 	GitHub *github.OAuth
 	Google *google.OAuth
 }
@@ -56,8 +51,6 @@ func New() *API {
 	invites := db.NewUserInviteRepository(conn)
 	accessKeys := db.NewAccessKeyRepository(conn)
 
-	cluster := module.NewCluster(db.NewClusterRepository(conn), db.NewClusterStateRepository(conn), db.NewWorkspaceRepository(conn))
-
 	a := &API{
 		Auth:             module.NewAuth(users, sessions, configs),
 		Profile:          module.NewProfile(users),
@@ -70,8 +63,6 @@ func New() *API {
 		WorkspaceMembers: module.NewWorkspaceMembers(workspaceMembers, workspaces, users),
 		AccessKey:        module.NewAccessKey(accessKeys, workspaces),
 		Invite:           module.NewInvite(invites, users, workspaces, workspaceMembers, resend.NewMailer()),
-		Cluster:          cluster,
-		Chat:             module.NewChat(db.NewChatRepository(conn), module.NewChatTools(cluster), func() module.ChatModel { return llm.NewChatClient() }),
 		GitHub: github.NewOAuth(github.OAuthConfig{
 			ClientID:     viper.GetString("app.oauth.github.client_id"),
 			ClientSecret: viper.GetString("app.oauth.github.client_secret"),

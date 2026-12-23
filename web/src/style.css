@@ -627,3 +627,41 @@
   .landing-page .animate-delay-200 { animation-delay: 200ms; }
   .landing-page .animate-delay-300 { animation-delay: 300ms; }
 }
+
+/* Sidebar layout */
+.app-sidebar {
+  background-color: var(--surface);
+  transition: width 0.2s ease;
+}
+
+.app-topbar {
+  background-color: var(--theme-bg);
+}
+
+.app-shell {
+  transition: padding-left 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding-left: var(--sidebar-w, 0px);
+  }
+}
+
+@layer components {
+  .side-link {
+    @apply flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-theme-textLight hover:bg-theme-hover hover:text-theme-text transition-colors;
+  }
+
+  .side-link-active {
+    @apply flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm font-medium bg-theme-hover text-theme-text;
+  }
+
+  .side-heading {
+    @apply px-2.5 pb-1 text-xs font-semibold uppercase tracking-wide text-theme-textLight;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-theme-textLight hover:bg-theme-hover hover:text-theme-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-800 transition-colors;
+  }
+}

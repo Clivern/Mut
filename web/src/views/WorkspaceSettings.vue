@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-theme-bg">
+  <div class="app-shell min-h-screen bg-theme-bg">
     <AppNav />
 
     <main class="w-full py-8 px-4 sm:px-6 lg:px-8 space-y-8">
@@ -203,7 +203,7 @@ import { workspace_api, workspace_access_keys_api } from '@/api'
 import { formatCreatedAt } from '@/utils/date'
 import { loadWorkspaceFromStorage, saveWorkspaceToStorage } from '@/utils/storage'
 
-const KEY_PERMISSIONS = ['workspace:read', 'members:read', 'clusters:read', 'clusters:write']
+const KEY_PERMISSIONS = ['workspace:read', 'members:read']
 
 const { t, locale } = useI18n()
 

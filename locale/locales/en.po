@@ -30,33 +30,6 @@ msgstr "Failed to delete user."
 msgid "failed_get_api_key"
 msgstr "Failed to get API key."
 
-msgid "failed_save_cluster_state"
-msgstr "Failed to save cluster state."
-
-msgid "failed_get_cluster_state"
-msgstr "Failed to get cluster state."
-
-msgid "chat_not_configured"
-msgstr "The assistant is not configured yet. Ask an admin to set up its AI key."
-
-msgid "chat_busy"
-msgstr "The assistant is still answering this chat."
-
-msgid "chat_not_found"
-msgstr "Chat not found."
-
-msgid "failed_chat_request"
-msgstr "The assistant request failed. Try again."
-
-msgid "cluster_state_not_found"
-msgstr "No state has been collected for this cluster yet."
-
-msgid "failed_cluster_request"
-msgstr "The cluster request failed. Try again."
-
-msgid "cluster_not_found"
-msgstr "Cluster not found."
-
 msgid "failed_get_me"
 msgstr "Failed to get authenticated principal."
 

@@ -23,15 +23,12 @@ import (
 const (
 	AccessKeyPermissionWorkspaceRead = "workspace:read"
 	AccessKeyPermissionMembersRead   = "members:read"
-	AccessKeyPermissionClustersRead  = "clusters:read"
-	AccessKeyPermissionClustersWrite = "clusters:write"
 )
 
 // Workspace management permissions. Only owners and admins hold them, and access keys never do.
 const (
 	PermissionMembersManage    = "members:manage"
 	PermissionAccessKeysManage = "accessKeys:manage"
-	PermissionClustersManage   = "clusters:manage"
 )
 
 // AccessKeyPrefix starts every workspace access key so leaked keys are easy to spot.
@@ -52,7 +49,7 @@ type AccessKey struct {
 type CreateAccessKeyRequest struct {
 	Name        string   `json:"name" validate:"required,min=2,max=60" label:"Name"`
 	ExpiresAt   string   `json:"expiresAt" validate:"omitempty,max=64" label:"Expires at"`
-	Permissions []string `json:"permissions" validate:"required,min=1,dive,oneof=workspace:read members:read clusters:read clusters:write" label:"Permissions"`
+	Permissions []string `json:"permissions" validate:"required,min=1,dive,oneof=workspace:read members:read" label:"Permissions"`
 }
 
 // AccessKeyResponse is a workspace access key shaped for API responses.

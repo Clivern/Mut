@@ -89,7 +89,7 @@ func TestUnitPerm(t *testing.T) {
 func TestUnitPermManagementRequiresOwnerOrAdmin(t *testing.T) {
 	workspace := &db.Workspace{Id: db.Id("w-1"), Name: "Platform"}
 	user := &db.User{Id: db.Id("u-1"), IsActive: true}
-	manage := []string{PermissionMembersManage, PermissionAccessKeysManage, PermissionClustersManage}
+	manage := []string{PermissionMembersManage, PermissionAccessKeysManage}
 
 	cases := map[string]bool{
 		db.WorkspaceRoleOwner:   true,
@@ -112,9 +112,9 @@ func TestUnitPermManagementRequiresOwnerOrAdmin(t *testing.T) {
 
 func TestUnitPermAccessKeysNeverManage(t *testing.T) {
 	workspace := &db.Workspace{Id: db.Id("w-1"), Name: "Platform"}
-	key := &db.AccessKey{WorkspaceId: db.Id("w-1"), Permissions: AccessKeyPermissionClustersWrite}
+	key := &db.AccessKey{WorkspaceId: db.Id("w-1"), Permissions: AccessKeyPermissionMembersRead}
 
-	for _, permission := range []string{PermissionMembersManage, PermissionAccessKeysManage, PermissionClustersManage} {
+	for _, permission := range []string{PermissionMembersManage, PermissionAccessKeysManage} {
 		allowed, err := NewPerm(&fakeWorkspaces{}).WithAccessKey(key).WithWorkspace(workspace).Can(permission)
 		require.NoError(t, err)
 		assert.False(t, allowed, permission)
