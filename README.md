@@ -1,5 +1,5 @@
 <p align="center">
-    <img alt="Mut Logo" src="/static/logo.png?v=0.0.1" width="140" />
+    <img alt="Mut Logo" src="/static/logo.png?v=0.0.2" width="140" />
     <h3 align="center">Mut</h3>
     <p align="center">Email Inbox API for AI Agents</p>
     <p align="center">
